@@ -1,146 +1,176 @@
-/* Radwerk Mitte: Gestaltung nach design.md. Systemschrift vorerst (Rücksprache zu Webfonts offen). */
+/* Radwerk Mitte: Gestaltung nach design.md. Systemschrift vorerst (Rücksprache zu Webfonts offen).
+   Keine Verläufe, keine Glow-Effekte, keine farbigen Schatten (design.md, Abschnitt 2). */
 
 :root {
   --radblau: #1f5fbf;
   --nachtblau: #0a1424;
+  --nacht-2: #15233a;      /* etwas hellere Fläche auf Nachtblau */
+  --koralle: #ff6b4a;      /* nur als Fläche mit dunklem Text, höchstens ein Element pro Bildschirm */
   --cyan-strom: #5cc8ff;   /* nur auf Nachtblau */
   --hell: #ffffff;
   --hell-grau: #f5f7fa;
-  --linie: #c9d1dc;
-  --radius: 4px;
-  --abstand: 1rem;
+  --linie: #dbe1ea;
+  --text-2: #3a4658;
+  --auf-dunkel: #c9d6e8;
+  --radius: 4px;           /* Buttons */
+  --radius-gross: 14px;    /* Kacheln und Bilder */
   --font: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body { margin: 0; font-family: var(--font); font-size: 1rem; line-height: 1.55; color: var(--nachtblau); background: var(--hell); overflow-wrap: break-word; }
+img { max-width: 100%; display: block; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-
-body {
-  margin: 0;
-  font-family: var(--font);
-  font-size: 1rem;          /* mind. 16 px */
-  line-height: 1.5;
-  font-weight: 400;
-  color: var(--nachtblau);
-  background: var(--hell);
-}
-
-.container { width: min(100% - 2rem, 62rem); margin-inline: auto; }
-
-h1, h2, h3 { font-weight: 700; line-height: 1.2; margin: 0 0 var(--abstand); }
-h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 800; }
-h2 { font-size: clamp(1.5rem, 4vw, 2rem); }
-h3 { font-size: 1.25rem; }
-p  { margin: 0 0 var(--abstand); }
-.lead { font-size: 1.125rem; }
+.container { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+h1, h2, h3 { margin: 0 0 1rem; }
+h1 { font-size: clamp(2.6rem, 5.4vw, 4.9rem); font-weight: 800; line-height: 1; letter-spacing: -0.035em; hyphens: manual; }
+@media (max-width: 56rem) { h1 { font-size: clamp(2.5rem, 10vw, 4.4rem); } }
+h2 { font-size: clamp(1.9rem, 4.5vw, 3rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.025em; }
+h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+p { margin: 0 0 1rem; }
+.lead { font-size: 1.15rem; max-width: 44ch; }
 
 a { color: var(--radblau); }
-a:focus-visible, button:focus-visible {
-  outline: 3px solid var(--radblau);
-  outline-offset: 2px;
-}
+a:focus-visible, button:focus-visible { outline: 3px solid var(--cyan-strom); outline-offset: 3px; }
+.section-white a:focus-visible, .section-grey a:focus-visible, .site-header :focus-visible { outline-color: var(--radblau); }
 
-/* Hilfe für Tastaturnutzung */
-.skip-link {
-  position: absolute; left: -999px; top: 0;
-  background: var(--nachtblau); color: var(--hell); padding: .5rem 1rem; z-index: 20;
-}
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--nachtblau); color: var(--hell); padding: .5rem 1rem; z-index: 30; }
 .skip-link:focus { left: 0; }
 
-/* Kopfbereich */
-.site-header {
-  background: var(--hell);
-  border-bottom: 1px solid var(--linie);
-  position: sticky; top: 0; z-index: 10;
-}
-.header-inner {
-  display: flex; flex-wrap: wrap; align-items: center;
-  justify-content: space-between; gap: .5rem 1rem; padding-block: .75rem;
-}
+.icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.icon-gross { width: 40px; height: 40px; }
 
-.logo-placeholder {
-  display: inline-flex; align-items: center; gap: .5rem;
-  min-height: 48px; padding: .25rem .75rem;
-  border: 2px dashed var(--nachtblau); border-radius: var(--radius);
-  color: var(--nachtblau); text-decoration: none; font-weight: 600;
-}
+/* Kopfbereich: kompakt, Nachtblau-Linie als Rahmen */
+.site-header { background: var(--hell); border-bottom: 2px solid var(--nachtblau); position: sticky; top: 0; z-index: 20; }
+.header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; padding: .4rem clamp(1.25rem, 4vw, 3rem); }
+.brand { font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; color: var(--nachtblau); text-decoration: none; display: inline-flex; align-items: center; min-height: 48px; }
+.nav-toggle { display: none; font: inherit; font-weight: 600; min-height: 44px; padding: .5rem 1rem; background: var(--hell); color: var(--radblau); border: 2px solid var(--radblau); border-radius: var(--radius); cursor: pointer; }
+.main-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: .25rem; }
+.main-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; font-weight: 600; text-decoration: none; color: var(--nachtblau); border-radius: var(--radius); }
+.main-nav a:hover { background: var(--hell-grau); }
+.main-nav a[aria-current="true"] { background: var(--nachtblau); color: var(--hell); }
 
-.nav-toggle {
-  display: none;
-  font: inherit; font-weight: 600;
-  min-height: 44px; padding: .5rem 1rem;
-  background: var(--hell); color: var(--radblau);
-  border: 2px solid var(--radblau); border-radius: var(--radius);
-  cursor: pointer;
-}
-
-.main-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
-.main-nav a { display: inline-block; padding: .5rem 0; font-weight: 600; text-decoration: none; }
-.main-nav a:hover { text-decoration: underline; }
-
-/* Auf kleinen Bildschirmen: Menü einklappbar, aber nur wenn JavaScript läuft */
 @media (max-width: 40rem) {
   .js .nav-toggle { display: inline-block; }
   .js .main-nav { display: none; width: 100%; }
   .js .main-nav.is-open { display: block; }
-  .main-nav ul { flex-direction: column; gap: 0; }
+  .main-nav ul { flex-direction: column; padding-block: .25rem .75rem; }
+  .main-nav a { width: 100%; }
 }
 
-/* Abschnitte: abwechselnd weiß / hellgrau, viel Weißraum */
-.section { padding-block: clamp(2.5rem, 8vw, 5rem); }
+/* Einstieg: zweigeteilt, Foto bis an den Rand */
+.hero { display: grid; background: var(--nachtblau); color: var(--hell); }
+@media (min-width: 56rem) { .hero { min-height: min(80vh, 46rem); } }
+.hero-text { padding: clamp(3rem, 7vw, 6rem) clamp(1.25rem, 5vw, 4.5rem); display: flex; flex-direction: column; justify-content: center; }
+.hero h1 { color: var(--hell); }
+.hero .lead { color: var(--auf-dunkel); }
+.kicker { align-self: flex-start; background: var(--koralle); color: var(--nachtblau); font-weight: 700; padding: .3rem .75rem; border-radius: var(--radius); margin-bottom: 1.5rem; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 1.25rem; }
+.hero .text-link { color: var(--cyan-strom); }
+.text-link { font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
+.hero-fakten { list-style: none; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 1.5rem 0 0; border-top: 1px solid rgba(201, 214, 232, .25); display: flex; flex-wrap: wrap; gap: 1.25rem 2.75rem; }
+.hero-fakten strong { display: block; font-size: 1.6rem; line-height: 1.1; color: var(--hell); }
+.hero-fakten span { color: var(--auf-dunkel); }
+/* Foto vollständig zeigen, nicht beschneiden */
+.hero-bild { display: flex; align-items: center; }
+.bild-rahmen { margin: 0; position: relative; width: 100%; }
+.bild-rahmen img { width: 100%; height: auto; aspect-ratio: 3 / 2; }
+@media (min-width: 56rem) {
+  .hero { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .hero-bild { padding: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 3vw, 3rem) clamp(2rem, 4vw, 3.5rem) 0; }
+  .bild-rahmen img { border-radius: var(--radius-gross); }
+}
+figcaption { position: absolute; right: 12px; bottom: 12px; font-size: 1rem; line-height: 1.2; background: var(--nachtblau); color: var(--hell); padding: .3rem .65rem; border-radius: var(--radius); }
+
+/* Buttons: Radblau, 4 px, je Bildschirm nur ein hervorgehobener Button */
+.button { display: inline-flex; align-items: center; gap: .6rem; min-height: 52px; padding: .8rem 1.5rem; background: var(--radblau); color: var(--hell); font-weight: 600; font-size: 1.05rem; text-decoration: none; border: 2px solid var(--radblau); border-radius: var(--radius); transition: background .15s, border-color .15s; }
+.button .icon { width: 20px; height: 20px; transition: transform .15s; }
+.button:hover { background: var(--hell); color: var(--nachtblau); border-color: var(--hell); }
+.button:hover .icon { transform: translateX(3px); }
+
+/* Abschnitte */
+.section { padding-block: clamp(4rem, 9vw, 7.5rem); }
 .section-white { background: var(--hell); }
 .section-grey { background: var(--hell-grau); }
+.kopfzeile { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.25rem 3rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.kopfzeile h2 { max-width: 18ch; margin: 0; }
+.kopfzeile .lead { margin: 0; }
 
-.hero h1 { max-width: 22ch; }
+.zielgruppen { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.zielgruppen li { display: inline-flex; align-items: center; gap: .5rem; padding: .45rem 1rem .45rem .75rem; background: var(--hell); border: 1px solid var(--linie); border-radius: 999px; font-weight: 600; }
+.zielgruppen .icon { color: var(--radblau); width: 22px; height: 22px; }
 
-/* Buttons: Radblau, weiße Schrift, 4 px, Verb in der Beschriftung */
-.button-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
-.button {
-  display: inline-block; min-height: 44px;
-  padding: .7rem 1.25rem;
-  background: var(--radblau); color: var(--hell);
-  font-weight: 600; text-decoration: none;
-  border: 2px solid var(--radblau); border-radius: var(--radius);
+/* Dienstrad: Kachelraster, Leasing mit doppelter Gewichtung */
+.bento { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 56rem) {
+  .bento { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+  .kachel-leasing { grid-row: span 2; }
+  .kachel-dunkel { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; }
+  .kachel-dunkel .icon { margin-bottom: 0; }
 }
-.button:hover { background: var(--nachtblau); border-color: var(--nachtblau); }
-.button-secondary { background: var(--hell); color: var(--radblau); }
-.button-secondary:hover { background: var(--hell-grau); color: var(--nachtblau); border-color: var(--nachtblau); }
+.kachel { background: var(--hell); border: 1px solid var(--linie); border-radius: var(--radius-gross); padding: clamp(1.5rem, 3vw, 2rem); }
+.kachel h3 { display: flex; align-items: center; gap: .6rem; }
+.kachel h3 .icon { color: var(--radblau); }
+.kachel-leasing { border: 2px solid var(--nachtblau); padding: clamp(1.75rem, 4vw, 3rem); display: flex; flex-direction: column; }
+.kachel-leasing h3 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); letter-spacing: -0.02em; margin-top: 1.25rem; }
+.kachel-intro { font-size: 1.1rem; max-width: 46ch; }
+.icon-box { display: grid; place-items: center; width: 56px; height: 56px; background: var(--radblau); color: var(--hell); border-radius: 12px; }
+.ablauf { list-style: none; margin: 1rem 0 1.75rem; padding: 0; display: grid; gap: 0; }
+.ablauf li { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 0; border-top: 1px solid var(--linie); }
+.ablauf li:last-child { border-bottom: 1px solid var(--linie); }
+.ablauf .icon { color: var(--radblau); margin-top: 2px; }
+.ablauf strong { display: block; }
+.ablauf span { color: var(--text-2); }
+.ablauf strong { color: var(--nachtblau); }
+.kachel-leasing .status { margin-top: auto; padding-top: .5rem; }
+.kachel-dunkel { background: var(--nachtblau); border-color: var(--nachtblau); color: var(--auf-dunkel); }
+.kachel-dunkel .icon { color: var(--cyan-strom); margin-bottom: .75rem; }
+.kachel-dunkel .klein-titel { margin: 0; }
+.kachel-dunkel .name { font-size: 1.5rem; font-weight: 800; color: var(--hell); margin: 0 0 .15rem; }
+.kachel-dunkel p:last-child { margin: 0; }
 
-/* B2B-Bereich */
-.audience-list {
-  list-style: none; margin: 0 0 2rem; padding: 0;
-  display: flex; flex-wrap: wrap; gap: .5rem;
-}
-.audience-list li {
-  padding: .35rem .9rem; background: var(--hell);
-  border: 1px solid var(--radblau); border-radius: var(--radius);
-  font-weight: 600;
-}
+/* Status: immer Icon und Wort, nie nur Farbe */
+.status { display: flex; gap: .5rem; align-items: flex-start; color: var(--text-2); margin: 0; }
+.status .icon { width: 20px; height: 20px; margin-top: 2px; color: var(--nachtblau); }
+.status strong { color: var(--nachtblau); }
 
-.card-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin-bottom: 2rem; }
-.card { background: var(--hell); border: 1px solid var(--linie); border-radius: var(--radius); padding: 1.25rem; }
-.card h3 { border-top: 4px solid var(--radblau); padding-top: .75rem; }
+.referenzen { margin-top: 2.5rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 2rem; }
+.referenzen-titel { font-weight: 700; margin: 0; }
+.referenzen ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 2rem; }
+.referenzen li { font-size: 1.1rem; font-weight: 600; color: var(--text-2); }
 
-/* Sichtbar markierte Platzhalter: Wort plus Rahmen, nicht nur Farbe */
-.placeholder-block {
-  padding: .75rem 1rem;
-  border: 2px dashed var(--nachtblau); border-radius: var(--radius);
-  background: var(--hell);
-}
-.section-white .placeholder-block { background: var(--hell-grau); }
-.placeholder-tag {
-  display: inline-block; margin-right: .5rem; padding: 0 .5rem;
-  background: var(--nachtblau); color: var(--hell);
-  font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
-  border-radius: var(--radius);
-}
-.note { font-size: .95rem; }
+/* Werkstatt: Bild links, Text rechts */
+.werkstatt-grid { display: grid; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+@media (min-width: 56rem) { .werkstatt-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); } }
+.leitsatz-block { margin: 0; background: var(--nachtblau); color: var(--auf-dunkel); border-radius: var(--radius-gross); padding: clamp(2rem, 5vw, 3.5rem); }
+.leitsatz-block .icon { color: var(--cyan-strom); display: block; margin-bottom: 1.25rem; }
+.leitsatz-block p { font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; color: var(--hell); margin-bottom: 1.25rem; }
+.leitsatz-block footer { font-size: 1rem; }
+.werte { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: 1.1rem 2rem; }
+@media (min-width: 40rem) { .werte { grid-template-columns: 1fr 1fr; } }
+.werte li { display: flex; gap: .9rem; align-items: flex-start; }
+.werte .icon { color: var(--radblau); margin-top: 2px; }
+.werte strong { display: block; color: var(--nachtblau); }
+.werte span { color: var(--text-2); }
 
-/* Fußbereich: dunkle Fläche, Cyan nur hier */
-.site-footer { background: var(--nachtblau); color: var(--hell); padding-block: 2rem; }
-.site-footer a { color: var(--cyan-strom); }
-.site-footer .placeholder-block { background: transparent; border-color: var(--hell); }
-.site-footer .placeholder-tag { background: var(--hell); color: var(--nachtblau); }
+/* Fahrradshop */
+.orte { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.ort { background: var(--hell); border: 1px solid var(--linie); border-radius: var(--radius-gross); padding: 1.75rem; }
+.ort > .icon { color: var(--radblau); width: 32px; height: 32px; margin-bottom: 1rem; }
+.ort h3 { font-size: 1.4rem; margin-bottom: .4rem; }
+.ort p { margin: 0; color: var(--text-2); }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.hinweis { background: var(--hell); padding-block: 1.5rem; border-top: 1px solid var(--linie); }
+
+/* Fußbereich: dunkle Fläche als Rahmen, Cyan nur hier */
+.site-footer { background: var(--nachtblau); color: var(--hell); padding-block: 2.5rem; }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; }
+.brand-footer { font-weight: 800; font-size: 1.3rem; margin: 0; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.site-footer a { color: var(--cyan-strom); display: inline-flex; align-items: center; min-height: 44px; }
+.site-footer .klein { width: 100%; margin: 0; color: var(--auf-dunkel); }
+
+@media (max-width: 30rem) { .button { width: 100%; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button, .button .icon { transition: none; } }

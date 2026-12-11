@@ -3,97 +3,204 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Radwerk Mitte: Dienstradleasing für Firmen, Kliniken und Kommunen</title>
-  <meta name="description" content="Radwerk Mitte: erste Informationen zu Dienstradleasing, Kosten und Wartung. Für Privatkundschaft geht es weiter zum Shop.">
+  <title>Radwerk Mitte: Dienstrad für Unternehmen</title>
+  <meta name="claude:search" content="Einseitige Website eines fiktiven regionalen Fahrradfachhändlers aus einem Kursprojekt. Großer zweigeteilter Einstieg mit E-Bike-Foto, Dienstradleasing für Firmen als Kachelraster, Werkstatt mit Bildausschnitt und Fahrradshop. Radblau und Nachtblau, Outline-Icons, kurze Navigation.">
+  <meta name="description" content="Radwerk Mitte, Fahrradfachhandel mit eigener Werkstatt in Kassel und Göttingen: Dienstrad für Firmen, Kliniken und Kommunen. Informationen zu Leasing, Kosten und Wartung.">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <!-- PLATZHALTER: Logo fehlt. Vorgesehen ist ausschließlich bilder/radwerk-mitte-wortmarke-icon.svg
-           (nicht nachzeichnen, nicht aus Text bauen). Sobald die Datei vorliegt, diesen Block durch
-           <a href="#start"><img src="bilder/radwerk-mitte-wortmarke-icon.svg" alt="Radwerk Mitte"></a> ersetzen. -->
-      <a class="logo-placeholder" href="#start" aria-label="Radwerk Mitte, Startbereich">
-        <span class="placeholder-tag">Platzhalter</span>
-        <span>Logo fehlt</span>
-      </a>
+  <!-- Outline-Icons, 24-px-Raster (design.md, Abschnitt 8) -->
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="i-vertrag" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-euro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5a4 4 0 1 0 0 7M7.5 11h6M7.5 13.5h5"/></symbol>
+    <symbol id="i-schluessel" viewBox="0 0 24 24"><path d="M14.5 3.5a5 5 0 0 0-1.3 5.2L3.6 18.3a1.8 1.8 0 0 0 2.5 2.5l9.6-9.6a5 5 0 0 0 5.2-1.3 5 5 0 0 0 1.2-4.9l-3 3-2.7-.6-.6-2.7 3-3a5 5 0 0 0-4.3 1.8z"/></symbol>
+    <symbol id="i-firma" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M3 21h18M8 7h4M8 11h4M8 15h4"/></symbol>
+    <symbol id="i-klinik" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="i-kommune" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5M10 11h4"/></symbol>
+    <symbol id="i-ort" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-rad" viewBox="0 0 24 24"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9.5 9h6l3 7.5M9.5 9 12 16.5H5.5M8 6h3M15.5 9l-1-3H17"/></symbol>
+    <symbol id="i-haus" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-kreis" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 11V6a2 2 0 0 1 4 0v5M11 10V4a2 2 0 0 1 4 0v6M15 10V6a2 2 0 0 1 4 0v7a8 8 0 0 1-8 8h-1a7 7 0 0 1-5.6-2.8L2 15a2 2 0 0 1 3-2.6L7 14"/></symbol>
+    <symbol id="i-frage" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></symbol>
+    <symbol id="i-werkbank" viewBox="0 0 24 24"><path d="M3 21h18M5 21V11h14v10M9 11V7a3 3 0 0 1 6 0v4"/></symbol>
+    <symbol id="i-wagen" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21 8H6"/></symbol>
+    <symbol id="i-offen" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.01"/></symbol>
+    <symbol id="i-auge" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-pfeil" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </svg>
 
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- Bis zum Vorliegen des Logos steht der Name als Text (design.md, Abschnitt 4).
+           Danach ersetzen durch <a href="#start"><img src="bilder/radwerk-mitte-wortmarke-icon.svg" alt="Radwerk Mitte"></a> -->
+      <a class="brand" href="#start" aria-label="Radwerk Mitte, zum Start">Radwerk Mitte</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnavigation">Menü</button>
       <nav id="hauptnavigation" class="main-nav" aria-label="Hauptnavigation">
         <ul>
-          <li><a href="#start">Start</a></li>
-          <li><a href="#b2b">Für Unternehmen</a></li>
-          <li><a href="#privatkunden">Für Privatkundschaft</a></li>
+          <li><a href="#b2b">Dienstrad</a></li>
+          <li><a href="#werkstatt">Werkstatt</a></li>
+          <li><a href="#privatkunden">Fahrradshop</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main id="inhalt">
-    <section id="start" class="section section-white hero">
-      <div class="container">
-        <h1>Fahrräder und Dienstradleasing von Radwerk Mitte</h1>
-        <p class="lead">Radwerk Mitte begleitet Privatkundschaft ebenso wie Firmen, Kliniken und Kommunen.</p>
-        <p class="placeholder-block"><span class="placeholder-tag">Platzhalter</span> Einleitungstext und konkretes Detail zur Werkstatt liefert Radwerk.</p>
-        <p class="button-row">
-          <a class="button" href="#b2b">Informationen zum Dienstradleasing ansehen</a>
-          <a class="button button-secondary" href="#privatkunden">Zum Angebot für Privatkundschaft</a>
-        </p>
+
+    <!-- Einstieg zweigeteilt: Text links auf Nachtblau, Foto rechts bis an den Rand.
+         Auf dem Handy steht der Text vor dem Bild (design.md, Abschnitte 5 und 9). -->
+    <section id="start" class="hero">
+      <div class="hero-text">
+        <p class="kicker">Fahrradfachhandel mit eigener Werkstatt</p>
+        <h1>Dienstrad für Unternehmen</h1>
+        <p class="lead">Für Firmen, Kliniken und Kommunen in Kassel und Göttingen: Wir beraten Sie zu Leasing, Kosten und Wartung, persönlich und vor Ort.</p>
+        <div class="hero-actions">
+          <a class="button" href="#b2b">Dienstrad entdecken
+            <svg class="icon"><use href="#i-pfeil"/></svg></a>
+          <a class="text-link" href="#privatkunden">Zum Fahrradshop</a>
+        </div>
+        <ul class="hero-fakten" aria-label="Radwerk Mitte kurz vorgestellt">
+          <li><strong>seit 1989</strong><span>in Kassel</span></li>
+          <li><strong>2</strong><span>Standorte</span></li>
+          <li><strong>rund 120</strong><span>Beschäftigte</span></li>
+        </ul>
+      </div>
+      <div class="hero-bild">
+        <figure class="bild-rahmen">
+          <img src="bilder/radwerk-fahrrad-ki.jpg" width="1536" height="1024"
+               alt="Blaues Trekking-E-Bike auf Pflastersteinen vor einem Fahrradgeschäft mit offener Werkstatt">
+          <figcaption>KI-generiertes Beispielbild</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- Annahme für diese Kursversion: Die B2B-„Unterseite" aus dem PRD ist ein Abschnitt (#b2b) auf index.html. -->
+    <!-- Annahme für diese Kursversion: Die B2B-„Unterseite“ aus dem PRD ist ein Abschnitt (#b2b) auf index.html. -->
     <section id="b2b" class="section section-grey">
       <div class="container">
-        <h2>Dienstradleasing für Unternehmen</h2>
-        <p class="lead">Erste Informationen für Firmen, Kliniken und Kommunen.</p>
-        <ul class="audience-list" aria-label="Zielgruppen">
-          <li>Firmen</li>
-          <li>Kliniken</li>
-          <li>Kommunen</li>
-        </ul>
-
-        <div class="card-grid">
-          <article id="leasing" class="card">
-            <h3>Dienstradleasing</h3>
-            <p class="placeholder-block"><span class="placeholder-tag">Platzhalter</span> Beschreibung des Leasingangebots, Ablauf und Vertragsmodelle liefert Radwerk.</p>
-          </article>
-          <article id="kosten" class="card">
-            <h3>Kosten</h3>
-            <p class="placeholder-block"><span class="placeholder-tag">Platzhalter</span> Angaben zu Kosten und Konditionen liefert Radwerk. Es werden keine Preise ohne Beleg genannt.</p>
-          </article>
-          <article id="wartung" class="card">
-            <h3>Wartung</h3>
-            <p class="placeholder-block"><span class="placeholder-tag">Platzhalter</span> Beschreibung der Wartungsangebote liefert Radwerk.</p>
-          </article>
+        <div class="kopfzeile">
+          <h2>Dienstradleasing für Firmen, Kliniken und Kommunen</h2>
+          <ul class="zielgruppen" aria-label="Zielgruppen">
+            <li><svg class="icon"><use href="#i-firma"/></svg>Firmen</li>
+            <li><svg class="icon"><use href="#i-klinik"/></svg>Kliniken</li>
+            <li><svg class="icon"><use href="#i-kommune"/></svg>Kommunen</li>
+          </ul>
         </div>
 
-        <p class="placeholder-block"><span class="placeholder-tag">Offen</span> Ob die Seite Anfragen aufnehmen soll (Kontaktmöglichkeit oder Formular), ist noch nicht entschieden. Bis dahin gibt es hier keine Anfragefunktion.</p>
+        <div class="bento">
+          <article id="leasing" class="kachel kachel-leasing">
+            <span class="icon-box"><svg class="icon"><use href="#i-vertrag"/></svg></span>
+            <h3>So funktioniert das Leasing</h3>
+            <p class="kachel-intro">Beim Dienstradleasing least Ihr Haus ein Fahrrad oder E-Bike und überlässt es Ihren Beschäftigten, auch für private Wege.</p>
+            <ol class="ablauf">
+              <li><svg class="icon"><use href="#i-firma"/></svg><span><strong>Ihr Haus bietet das Dienstrad an</strong>als Leistung für Ihre Beschäftigten</span></li>
+              <li><svg class="icon"><use href="#i-rad"/></svg><span><strong>Beschäftigte wählen ihr Rad</strong>mit Beratung bei uns im Fachhandel</span></li>
+              <li><svg class="icon"><use href="#i-schluessel"/></svg><span><strong>Wartung in unserer Werkstatt</strong>für die Räder während der Nutzung</span></li>
+            </ol>
+            <p class="status"><svg class="icon"><use href="#i-offen"/></svg><span><strong>Offen:</strong> Leasingpartner und genauer Ablauf bei Radwerk Mitte.</span></p>
+          </article>
+
+          <article id="kosten" class="kachel">
+            <h3><svg class="icon"><use href="#i-euro"/></svg>Was kostet es?</h3>
+            <p>Üblich sind zwei Modelle: Bei der <strong>Gehaltsumwandlung</strong> wird die Rate aus dem Bruttogehalt gezahlt. Beim <strong>Gehaltsextra</strong> übernimmt der Arbeitgeber die Rate.</p>
+            <p class="status"><svg class="icon"><use href="#i-offen"/></svg><span><strong>Offen:</strong> Preise und Konditionen bei Radwerk Mitte.</span></p>
+          </article>
+
+          <article id="wartung" class="kachel">
+            <h3><svg class="icon"><use href="#i-schluessel"/></svg>Wartung und Service</h3>
+            <p>Wartung und Reparaturen übernimmt unsere eigene Werkstatt. Dabei gilt bei uns: reparieren vor ersetzen.</p>
+            <p class="status"><svg class="icon"><use href="#i-offen"/></svg><span><strong>Offen:</strong> die einzelnen Wartungsleistungen.</span></p>
+          </article>
+
+          <div class="kachel kachel-dunkel">
+            <svg class="icon icon-gross"><use href="#i-person"/></svg>
+            <p class="klein-titel">Ihr Ansprechpartner für Firmenkunden</p>
+            <p class="name">Dilan Aydın</p>
+            <p>Vertrieb Firmenkunden</p>
+          </div>
+        </div>
+
+        <div class="referenzen">
+          <p class="referenzen-titel">Bereits mit Radwerk Mitte unterwegs</p>
+          <ul>
+            <li>Klinikum Lindenhain</li>
+            <li>Stadtverwaltung Eschenau</li>
+            <li>Pflegedienst Kranich</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section id="privatkunden" class="section section-white">
+    <section id="werkstatt" class="section section-white">
+      <div class="container werkstatt-grid">
+        <blockquote class="leitsatz-block">
+          <svg class="icon icon-gross"><use href="#i-auge"/></svg>
+          <p>Erst anschauen, dann sagen.</p>
+          <footer>Leitgedanke unserer Werkstatt</footer>
+        </blockquote>
+        <div>
+          <h2>Werkstatt</h2>
+          <p class="lead">Unsere Werkstatt betreibt Gründer Heiner Vogelsang bis heute.</p>
+          <p> Ob Privatrad oder Dienstrad: Wir sehen uns Ihr Fahrrad zuerst an und besprechen dann mit Ihnen, was es braucht.</p>
+          <ul class="werte">
+            <li><svg class="icon"><use href="#i-kreis"/></svg><span><strong>Reparieren vor Ersetzen</strong>Wenn sich eine Reparatur lohnt, schlagen wir sie zuerst vor.</span></li>
+            <li><svg class="icon"><use href="#i-hand"/></svg><span><strong>Zusagen halten</strong>Ein Grundwert in unserem Haus.</span></li>
+            <li><svg class="icon"><use href="#i-frage"/></svg><span><strong>Fragen zulassen</strong>Fragen Sie nach, wir erklären es Ihnen.</span></li>
+            <li><svg class="icon"><use href="#i-werkbank"/></svg><span><strong>Selbsthilfewerkstatt</strong>Wer selbst schrauben möchte, findet bei uns Platz dafür.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="privatkunden" class="section section-grey">
       <div class="container">
-        <h2>Für Privatkundschaft</h2>
-        <p class="lead">Der Shop für Privatkundschaft läuft weiterhin über das bestehende externe Werkzeug.</p>
-        <p class="placeholder-block"><span class="placeholder-tag">Platzhalter</span> Die Adresse des Shops ist noch nicht bekannt. Der Link unten ist ein Platzhalter und führt noch nirgendwohin.</p>
-        <p class="button-row">
-          <!-- PLATZHALTER: href durch die echte Shop-URL ersetzen. -->
-          <a class="button" href="#shop-url-fehlt" aria-describedby="shop-hinweis">Zum Shop</a>
-        </p>
-        <p id="shop-hinweis" class="note">Hinweis: Ziel-URL des Shops fehlt noch.</p>
+        <div class="kopfzeile">
+          <h2>Fahrradshop für Privatkundschaft</h2>
+          <p class="lead">Besuchen Sie uns in Kassel oder Göttingen und lassen Sie sich beraten. Der Onlineshop läuft weiterhin über ein eigenes System.</p>
+        </div>
+        <div class="orte">
+          <div class="ort">
+            <svg class="icon"><use href="#i-haus"/></svg>
+            <h3>Kassel</h3>
+            <p>Unser Stammhaus seit 1989, mit Verkauf und Werkstatt.</p>
+          </div>
+          <div class="ort">
+            <svg class="icon"><use href="#i-ort"/></svg>
+            <h3>Göttingen</h3>
+            <p>Unser zweiter Standort.</p>
+          </div>
+          <div class="ort">
+            <svg class="icon"><use href="#i-wagen"/></svg>
+            <h3>Onlineshop</h3>
+            <p class="status"><svg class="icon"><use href="#i-offen"/></svg><span><strong>Offen:</strong> Die Shop-Adresse wird ergänzt.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hinweis" aria-label="Noch zu ergänzen">
+      <div class="container">
+        <p class="status"><svg class="icon"><use href="#i-offen"/></svg><span><strong>Noch zu ergänzen:</strong> Logo, Adressen und Öffnungszeiten, Kontaktdaten, Shop-Adresse, Leasingpartner, Preise und Konditionen, Wartungsleistungen, Impressum und Datenschutzerklärung.</span></p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p><strong>Radwerk Mitte</strong></p>
-      <p class="placeholder-block placeholder-dark"><span class="placeholder-tag">Platzhalter</span> Impressum und Datenschutzerklärung fehlen noch. Wer sie liefert, ist offen.</p>
-      <p><a href="#start">Nach oben</a></p>
+    <div class="container footer-inner">
+      <p class="brand-footer">Radwerk Mitte</p>
+      <nav aria-label="Fußnavigation">
+        <ul>
+          <li><a href="#start">Start</a></li>
+          <li><a href="#b2b">Dienstrad</a></li>
+          <li><a href="#werkstatt">Werkstatt</a></li>
+          <li><a href="#privatkunden">Fahrradshop</a></li>
+        </ul>
+      </nav>
+      <p class="klein">Übungsprojekt im BTA-Kurs. Radwerk Mitte sowie alle Personen, Kunden und Zahlen sind fiktiv.</p>
     </div>
   </footer>
 </body>
