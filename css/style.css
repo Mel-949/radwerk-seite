@@ -1,0 +1,146 @@
+/* Radwerk Mitte: Gestaltung nach design.md. Systemschrift vorerst (Rücksprache zu Webfonts offen). */
+
+:root {
+  --radblau: #1f5fbf;
+  --nachtblau: #0a1424;
+  --cyan-strom: #5cc8ff;   /* nur auf Nachtblau */
+  --hell: #ffffff;
+  --hell-grau: #f5f7fa;
+  --linie: #c9d1dc;
+  --radius: 4px;
+  --abstand: 1rem;
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;          /* mind. 16 px */
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--nachtblau);
+  background: var(--hell);
+}
+
+.container { width: min(100% - 2rem, 62rem); margin-inline: auto; }
+
+h1, h2, h3 { font-weight: 700; line-height: 1.2; margin: 0 0 var(--abstand); }
+h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 800; }
+h2 { font-size: clamp(1.5rem, 4vw, 2rem); }
+h3 { font-size: 1.25rem; }
+p  { margin: 0 0 var(--abstand); }
+.lead { font-size: 1.125rem; }
+
+a { color: var(--radblau); }
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--radblau);
+  outline-offset: 2px;
+}
+
+/* Hilfe für Tastaturnutzung */
+.skip-link {
+  position: absolute; left: -999px; top: 0;
+  background: var(--nachtblau); color: var(--hell); padding: .5rem 1rem; z-index: 20;
+}
+.skip-link:focus { left: 0; }
+
+/* Kopfbereich */
+.site-header {
+  background: var(--hell);
+  border-bottom: 1px solid var(--linie);
+  position: sticky; top: 0; z-index: 10;
+}
+.header-inner {
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: .5rem 1rem; padding-block: .75rem;
+}
+
+.logo-placeholder {
+  display: inline-flex; align-items: center; gap: .5rem;
+  min-height: 48px; padding: .25rem .75rem;
+  border: 2px dashed var(--nachtblau); border-radius: var(--radius);
+  color: var(--nachtblau); text-decoration: none; font-weight: 600;
+}
+
+.nav-toggle {
+  display: none;
+  font: inherit; font-weight: 600;
+  min-height: 44px; padding: .5rem 1rem;
+  background: var(--hell); color: var(--radblau);
+  border: 2px solid var(--radblau); border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.main-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.main-nav a { display: inline-block; padding: .5rem 0; font-weight: 600; text-decoration: none; }
+.main-nav a:hover { text-decoration: underline; }
+
+/* Auf kleinen Bildschirmen: Menü einklappbar, aber nur wenn JavaScript läuft */
+@media (max-width: 40rem) {
+  .js .nav-toggle { display: inline-block; }
+  .js .main-nav { display: none; width: 100%; }
+  .js .main-nav.is-open { display: block; }
+  .main-nav ul { flex-direction: column; gap: 0; }
+}
+
+/* Abschnitte: abwechselnd weiß / hellgrau, viel Weißraum */
+.section { padding-block: clamp(2.5rem, 8vw, 5rem); }
+.section-white { background: var(--hell); }
+.section-grey { background: var(--hell-grau); }
+
+.hero h1 { max-width: 22ch; }
+
+/* Buttons: Radblau, weiße Schrift, 4 px, Verb in der Beschriftung */
+.button-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.button {
+  display: inline-block; min-height: 44px;
+  padding: .7rem 1.25rem;
+  background: var(--radblau); color: var(--hell);
+  font-weight: 600; text-decoration: none;
+  border: 2px solid var(--radblau); border-radius: var(--radius);
+}
+.button:hover { background: var(--nachtblau); border-color: var(--nachtblau); }
+.button-secondary { background: var(--hell); color: var(--radblau); }
+.button-secondary:hover { background: var(--hell-grau); color: var(--nachtblau); border-color: var(--nachtblau); }
+
+/* B2B-Bereich */
+.audience-list {
+  list-style: none; margin: 0 0 2rem; padding: 0;
+  display: flex; flex-wrap: wrap; gap: .5rem;
+}
+.audience-list li {
+  padding: .35rem .9rem; background: var(--hell);
+  border: 1px solid var(--radblau); border-radius: var(--radius);
+  font-weight: 600;
+}
+
+.card-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin-bottom: 2rem; }
+.card { background: var(--hell); border: 1px solid var(--linie); border-radius: var(--radius); padding: 1.25rem; }
+.card h3 { border-top: 4px solid var(--radblau); padding-top: .75rem; }
+
+/* Sichtbar markierte Platzhalter: Wort plus Rahmen, nicht nur Farbe */
+.placeholder-block {
+  padding: .75rem 1rem;
+  border: 2px dashed var(--nachtblau); border-radius: var(--radius);
+  background: var(--hell);
+}
+.section-white .placeholder-block { background: var(--hell-grau); }
+.placeholder-tag {
+  display: inline-block; margin-right: .5rem; padding: 0 .5rem;
+  background: var(--nachtblau); color: var(--hell);
+  font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+  border-radius: var(--radius);
+}
+.note { font-size: .95rem; }
+
+/* Fußbereich: dunkle Fläche, Cyan nur hier */
+.site-footer { background: var(--nachtblau); color: var(--hell); padding-block: 2rem; }
+.site-footer a { color: var(--cyan-strom); }
+.site-footer .placeholder-block { background: transparent; border-color: var(--hell); }
+.site-footer .placeholder-tag { background: var(--hell); color: var(--nachtblau); }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
