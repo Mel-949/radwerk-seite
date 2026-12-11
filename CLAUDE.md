@@ -13,6 +13,10 @@ Projekt: Website-Überarbeitung für Radwerk Mitte (BTA-Kurs). Aktuell Planungsp
 - Noch keine Website bauen, solange nichts anderes vereinbart ist. Die offenen Fragen in `PRD.md` (Abschnitt 6) sind noch nicht geklärt.
 - Dokumente sind auf Deutsch.
 
+## Vorgaben für die Umsetzung
+- Halte dich an `PRD.md`, `tech-spec.md` und `design.md`.
+- Verwende reines HTML, CSS und JavaScript mit einer `index.html` und ohne Build-Schritt (kein Bundler, kein Paketmanager, kein Framework).
+
 ## Git
 - Nur lokal arbeiten, nichts hochladen (kein `git push`), solange nichts anderes gesagt wird.
 - Nur committen, wenn ausdrücklich verlangt.
