@@ -33,7 +33,7 @@ p { margin: 0 0 1rem; }
 
 a { color: var(--radblau); }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--cyan-strom); outline-offset: 3px; }
-.section-white a:focus-visible, .section-grey a:focus-visible, .site-header :focus-visible { outline-color: var(--radblau); }
+.section-white :focus-visible, .section-grey :focus-visible, .site-header :focus-visible { outline-color: var(--radblau); }
 
 .skip-link { position: absolute; left: -999px; top: 0; background: var(--nachtblau); color: var(--hell); padding: .5rem 1rem; z-index: 30; }
 .skip-link:focus { left: 0; }
@@ -45,7 +45,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--cyan-strom); ou
 /* Kopfbereich: kompakt, Nachtblau-Linie als Rahmen */
 .site-header { background: var(--hell); border-bottom: 2px solid var(--nachtblau); position: sticky; top: 0; z-index: 20; }
 .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; padding: .4rem clamp(1.25rem, 4vw, 3rem); }
-.brand { font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; color: var(--nachtblau); text-decoration: none; display: inline-flex; align-items: center; min-height: 48px; }
+.brand { display: inline-flex; align-items: center; min-height: 48px; }
+.brand img { height: 40px; width: auto; max-width: 100%; }
 .nav-toggle { display: none; font: inherit; font-weight: 600; min-height: 44px; padding: .5rem 1rem; background: var(--hell); color: var(--radblau); border: 2px solid var(--radblau); border-radius: var(--radius); cursor: pointer; }
 .main-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: .25rem; }
 .main-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; font-weight: 600; text-decoration: none; color: var(--nachtblau); border-radius: var(--radius); }
@@ -89,6 +90,9 @@ figcaption { position: absolute; right: 12px; bottom: 12px; font-size: 1rem; lin
 .button .icon { width: 20px; height: 20px; transition: transform .15s; }
 .button:hover { background: var(--hell); color: var(--nachtblau); border-color: var(--hell); }
 .button:hover .icon { transform: translateX(3px); }
+button.button { font-family: inherit; cursor: pointer; }
+/* Auf hellen Flächen bleibt der Button beim Darüberfahren sichtbar */
+.section-grey .button:hover, .section-white .button:hover { background: var(--nachtblau); color: var(--hell); border-color: var(--nachtblau); }
 
 /* Abschnitte */
 .section { padding-block: clamp(4rem, 9vw, 7.5rem); }
@@ -130,6 +134,37 @@ figcaption { position: absolute; right: 12px; bottom: 12px; font-size: 1rem; lin
 .kachel-dunkel .klein-titel { margin: 0; }
 .kachel-dunkel .name { font-size: 1.5rem; font-weight: 800; color: var(--hell); margin: 0 0 .15rem; }
 .kachel-dunkel p:last-child { margin: 0; }
+
+/* Dienstrad-Einstieg: Eyebrow, Entwurfshinweis, Zielgruppen */
+.eyebrow { font-weight: 700; color: var(--radblau); margin: 0 0 .5rem; letter-spacing: .01em; }
+.kopfzeile > div { min-width: 0; }
+.hinweis-box { padding: .65rem .9rem; border: 2px dashed var(--nachtblau); border-radius: var(--radius); background: var(--hell); }
+.status.hinweis-box { margin-bottom: 1.25rem; }
+.zielgruppen-text { margin: 0 0 .75rem; }
+.zielgruppen { margin-bottom: clamp(1.75rem, 4vw, 2.5rem); }
+
+/* Anfragebereich */
+.anfrage { margin-top: clamp(2.5rem, 5vw, 4rem); background: var(--hell); border: 2px solid var(--nachtblau); border-radius: var(--radius-gross); padding: clamp(1.5rem, 4vw, 3rem); }
+.anfrage:focus { outline: none; }
+.anfrage-kopf h3 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); letter-spacing: -0.02em; }
+.anfrage-kopf > p:not(.status) { max-width: 52ch; }
+.anfrage-form { display: grid; gap: 1.25rem 1.5rem; margin-top: 1.5rem; }
+.anfrage-form[hidden], [hidden] { display: none !important; }
+@media (min-width: 40rem) { .anfrage-form { grid-template-columns: 1fr 1fr; } .feld-breit { grid-column: 1 / -1; } }
+.feld label { display: block; font-weight: 700; margin-bottom: .35rem; }
+.zusatz-text { font-weight: 400; color: var(--text-2); }
+.feld input, .feld textarea { display: block; width: 100%; min-height: 48px; padding: .65rem .85rem; font: inherit; color: var(--nachtblau); background: var(--hell); border: 2px solid var(--text-2); border-radius: var(--radius); }
+.feld textarea { resize: vertical; min-height: 8rem; }
+.feld input:focus-visible, .feld textarea:focus-visible { outline: 3px solid var(--radblau); outline-offset: 2px; border-color: var(--nachtblau); }
+.feld [aria-invalid="true"] { border-width: 3px; border-color: var(--nachtblau); background: var(--hell-grau); }
+.fehler { display: flex; gap: .5rem; align-items: flex-start; margin: .4rem 0 0; font-weight: 600; color: var(--nachtblau); }
+.fehler::before { content: "Fehler:"; flex: none; padding: 0 .4rem; background: var(--nachtblau); color: var(--hell); border-radius: var(--radius); font-size: .9rem; line-height: 1.6; }
+.meldung { grid-column: 1 / -1; padding: .9rem 1.1rem; border: 2px solid var(--nachtblau); border-radius: var(--radius); background: var(--hell-grau); }
+.meldung:focus { outline: 3px solid var(--radblau); outline-offset: 2px; }
+.meldung strong { display: block; }
+.meldung ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+.meldung a { color: var(--nachtblau); font-weight: 600; }
+.aktionen { display: flex; }
 
 /* Status: immer Icon und Wort, nie nur Farbe */
 .status { display: flex; gap: .5rem; align-items: flex-start; color: var(--text-2); margin: 0; }
