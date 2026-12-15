@@ -36,13 +36,15 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <!-- Bis zum Vorliegen des Logos steht der Name als Text (design.md, Abschnitt 4).
-           Danach ersetzen durch <a href="#start"><img src="bilder/radwerk-mitte-wortmarke-icon.svg" alt="Radwerk Mitte"></a> -->
-      <a class="brand" href="#start" aria-label="Radwerk Mitte, zum Start">Radwerk Mitte</a>
+      <!-- Logo nur als Originaldatei, nicht nachgezeichnet, nicht umgefärbt (design.md, Abschnitt 4).
+           Weißer Logo-Hintergrund, deshalb nur auf dem hellen Kopfbereich. -->
+      <a class="brand" href="#start" aria-label="Radwerk Mitte, zum Start">
+        <img src="bilder/radwerk-mitte-wortmarke-icon.svg" alt="Radwerk Mitte" width="876" height="180">
+      </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnavigation">Menü</button>
       <nav id="hauptnavigation" class="main-nav" aria-label="Hauptnavigation">
         <ul>
-          <li><a href="#b2b">Dienstrad</a></li>
+          <li><a href="#b2b">Für Unternehmen</a></li>
           <li><a href="#werkstatt">Werkstatt</a></li>
           <li><a href="#privatkunden">Fahrradshop</a></li>
         </ul>
@@ -80,16 +82,27 @@
     </section>
 
     <!-- Annahme für diese Kursversion: Die B2B-„Unterseite“ aus dem PRD ist ein Abschnitt (#b2b) auf index.html. -->
-    <section id="b2b" class="section section-grey">
+    <section id="b2b" class="section section-grey" aria-labelledby="b2b-titel">
       <div class="container">
         <div class="kopfzeile">
-          <h2>Dienstradleasing für Firmen, Kliniken und Kommunen</h2>
-          <ul class="zielgruppen" aria-label="Zielgruppen">
-            <li><svg class="icon"><use href="#i-firma"/></svg>Firmen</li>
-            <li><svg class="icon"><use href="#i-klinik"/></svg>Kliniken</li>
-            <li><svg class="icon"><use href="#i-kommune"/></svg>Kommunen</li>
-          </ul>
+          <div>
+            <p class="eyebrow">Dienstrad für Unternehmen</p>
+            <h2 id="b2b-titel">Angebot und Ablauf im Überblick</h2>
+          </div>
+          <a class="button" href="#anfrage">Angebot anfragen
+            <svg class="icon"><use href="#i-pfeil"/></svg></a>
         </div>
+
+        <!-- Interner Hinweis, nicht sichtbar: Texte dieses Bereichs sind Entwurf zur Freigabe durch die Geschäftsführung.
+             Preise, Leistungsumfang und Leasingpartner sind nicht festgelegt und werden hier nicht genannt (siehe PRD.md, Abschnitt 8). -->
+        <p class="lead">Radwerk Mitte begleitet Sie beim Dienstradleasing: von der Beratung im Fachhandel bis zur Wartung in der eigenen Werkstatt.</p>
+
+        <p class="zielgruppen-text">Der Bereich richtet sich an Pflegedienstleitungen und Personalverantwortliche, zum Beispiel in:</p>
+        <ul class="zielgruppen" aria-label="Zielgruppen">
+          <li><svg class="icon"><use href="#i-firma"/></svg>Firmen</li>
+          <li><svg class="icon"><use href="#i-klinik"/></svg>Kliniken</li>
+          <li><svg class="icon"><use href="#i-kommune"/></svg>Kommunen</li>
+        </ul>
 
         <div class="bento">
           <article id="leasing" class="kachel kachel-leasing">
@@ -97,23 +110,23 @@
             <h3>So funktioniert das Leasing</h3>
             <p class="kachel-intro">Beim Dienstradleasing least Ihr Haus ein Fahrrad oder E-Bike und überlässt es Ihren Beschäftigten, auch für private Wege.</p>
             <ol class="ablauf">
+              <li><svg class="icon"><use href="#i-frage"/></svg><span><strong>Sie fragen ein Angebot an</strong>mit dem Formular weiter unten auf dieser Seite</span></li>
               <li><svg class="icon"><use href="#i-firma"/></svg><span><strong>Ihr Haus bietet das Dienstrad an</strong>als Leistung für Ihre Beschäftigten</span></li>
               <li><svg class="icon"><use href="#i-rad"/></svg><span><strong>Beschäftigte wählen ihr Rad</strong>mit Beratung bei uns im Fachhandel</span></li>
               <li><svg class="icon"><use href="#i-schluessel"/></svg><span><strong>Wartung in unserer Werkstatt</strong>für die Räder während der Nutzung</span></li>
             </ol>
-            <p class="status"><svg class="icon"><use href="#i-offen"/></svg><span><strong>Offen:</strong> Leasingpartner und genauer Ablauf bei Radwerk Mitte.</span></p>
           </article>
 
           <article id="kosten" class="kachel">
             <h3><svg class="icon"><use href="#i-euro"/></svg>Was kostet es?</h3>
             <p>Üblich sind zwei Modelle: Bei der <strong>Gehaltsumwandlung</strong> wird die Rate aus dem Bruttogehalt gezahlt. Beim <strong>Gehaltsextra</strong> übernimmt der Arbeitgeber die Rate.</p>
-            <p class="status"><svg class="icon"><use href="#i-offen"/></svg><span><strong>Offen:</strong> Preise und Konditionen bei Radwerk Mitte.</span></p>
+            <p>Zu den Kosten beraten wir Sie persönlich. Ein Angebot können Sie <a href="#anfrage">mit dem Formular weiter unten</a> anfragen.</p>
           </article>
 
           <article id="wartung" class="kachel">
             <h3><svg class="icon"><use href="#i-schluessel"/></svg>Wartung und Service</h3>
             <p>Wartung und Reparaturen übernimmt unsere eigene Werkstatt. Dabei gilt bei uns: reparieren vor ersetzen.</p>
-            <p class="status"><svg class="icon"><use href="#i-offen"/></svg><span><strong>Offen:</strong> die einzelnen Wartungsleistungen.</span></p>
+            <p>Wir sehen uns Ihr Fahrrad zuerst an und besprechen dann mit Ihnen, was es braucht.</p>
           </article>
 
           <div class="kachel kachel-dunkel">
@@ -131,6 +144,67 @@
             <li>Stadtverwaltung Eschenau</li>
             <li>Pflegedienst Kranich</li>
           </ul>
+        </div>
+
+        <!-- Anfragebereich. Versand (Dienst und Zielpostfach) ist noch nicht eingerichtet:
+             data-endpoint bleibt leer, bis ein Dienst festgelegt ist (siehe tech-spec.md, Abschnitt 7).
+             Das Formular ist ohne JavaScript ausgeblendet, damit keine Angaben ungewollt in der Adresszeile landen. -->
+        <div id="anfrage" class="anfrage" tabindex="-1" aria-labelledby="anfrage-titel" role="region">
+          <div class="anfrage-kopf">
+            <h3 id="anfrage-titel">Angebot anfragen</h3>
+            <p>Sagen Sie uns kurz, wer Sie sind und worum es geht. Telefonnummer, Beschäftigtenzahl und Nachricht sind freiwillig.</p>
+            <p class="status hinweis-box"><svg class="icon"><use href="#i-offen"/></svg><span><strong>Kursvorschau:</strong> In dieser Vorschau werden noch keine Anfragen versendet.</span></p>
+          </div>
+
+          <noscript>
+            <p class="status hinweis-box"><svg class="icon"><use href="#i-offen"/></svg><span><strong>Hinweis:</strong> Das Anfrageformular benötigt JavaScript und wird ohne JavaScript nicht angezeigt.</span></p>
+          </noscript>
+
+          <form id="anfrage-form" class="anfrage-form" method="post" novalidate hidden data-endpoint="" aria-labelledby="anfrage-titel">
+            <div id="fehler-uebersicht" class="meldung" role="alert" tabindex="-1" hidden></div>
+
+            <div class="feld">
+              <label for="firma">Firma <span class="zusatz-text">(Pflichtfeld)</span></label>
+              <input id="firma" name="firma" type="text" autocomplete="organization" required aria-describedby="firma-fehler">
+              <p class="fehler" id="firma-fehler" hidden></p>
+            </div>
+
+            <div class="feld">
+              <label for="person">Ansprechperson <span class="zusatz-text">(Pflichtfeld)</span></label>
+              <input id="person" name="ansprechperson" type="text" autocomplete="name" required aria-describedby="person-fehler">
+              <p class="fehler" id="person-fehler" hidden></p>
+            </div>
+
+            <div class="feld">
+              <label for="email">E-Mail <span class="zusatz-text">(Pflichtfeld)</span></label>
+              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="email-fehler">
+              <p class="fehler" id="email-fehler" hidden></p>
+            </div>
+
+            <div class="feld">
+              <label for="telefon">Telefonnummer <span class="zusatz-text">(freiwillig)</span></label>
+              <input id="telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="telefon-fehler">
+              <p class="fehler" id="telefon-fehler" hidden></p>
+            </div>
+
+            <div class="feld">
+              <label for="beschaeftigte">Ungefähre Beschäftigtenzahl <span class="zusatz-text">(freiwillig)</span></label>
+              <input id="beschaeftigte" name="beschaeftigte" type="number" inputmode="numeric" min="1" step="1" aria-describedby="beschaeftigte-fehler">
+              <p class="fehler" id="beschaeftigte-fehler" hidden></p>
+            </div>
+
+            <div class="feld feld-breit">
+              <label for="nachricht">Nachricht <span class="zusatz-text">(freiwillig)</span></label>
+              <textarea id="nachricht" name="nachricht" rows="5" maxlength="2000" aria-describedby="nachricht-fehler"></textarea>
+              <p class="fehler" id="nachricht-fehler" hidden></p>
+            </div>
+
+            <div class="feld-breit aktionen">
+              <button class="button" type="submit">Angebot anfragen</button>
+            </div>
+
+            <div id="anfrage-status" class="meldung" role="status" aria-live="polite" hidden></div>
+          </form>
         </div>
       </div>
     </section>
@@ -184,7 +258,7 @@
 
     <section class="hinweis" aria-label="Noch zu ergänzen">
       <div class="container">
-        <p class="status"><svg class="icon"><use href="#i-offen"/></svg><span><strong>Noch zu ergänzen:</strong> Logo, Adressen und Öffnungszeiten, Kontaktdaten, Shop-Adresse, Leasingpartner, Preise und Konditionen, Wartungsleistungen, Impressum und Datenschutzerklärung.</span></p>
+        <p class="status"><svg class="icon"><use href="#i-offen"/></svg><span><strong>Noch zu ergänzen:</strong> Adressen und Öffnungszeiten, Kontaktdaten, Shop-Adresse, Leasingpartner, Preise und Konditionen, Wartungsleistungen, Impressum und Datenschutzerklärung.</span></p>
       </div>
     </section>
   </main>
@@ -195,7 +269,7 @@
       <nav aria-label="Fußnavigation">
         <ul>
           <li><a href="#start">Start</a></li>
-          <li><a href="#b2b">Dienstrad</a></li>
+          <li><a href="#b2b">Für Unternehmen</a></li>
           <li><a href="#werkstatt">Werkstatt</a></li>
           <li><a href="#privatkunden">Fahrradshop</a></li>
         </ul>

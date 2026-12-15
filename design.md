@@ -46,7 +46,7 @@ Die Seite wirkt wie der Auftritt eines regionalen Fahrradfachhändlers: klar, fr
 ### Kopfbereich
 - Kompakt, einzeilig, heller Grund, unten eine Nachtblau-Linie als Rahmen.
 - Links „Radwerk Mitte" (bis zum Logo als Text), rechts die kurze Navigation.
-- Navigationspunkte: Dienstrad (führt zu #b2b), Privatkundschaft (Shop-Bereich). Nicht mehr als drei Punkte.
+- Navigationspunkte: Für Unternehmen (führt zu #b2b), Werkstatt, Fahrradshop. Nicht mehr als drei Punkte.
 
 ### Einstieg (zweigeteilt)
 - **Links:** große Überschrift „Dienstrad für Unternehmen" und ein kurzer Satz für Firmen, Kliniken und Kommunen. Der Satz enthält keine Superlative und keine absoluten Zusagen.

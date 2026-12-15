@@ -1,6 +1,6 @@
 # PRD: Website Radwerk Mitte (Entwurf)
 
-Stand: 11.12.2026 · Quelle: `protokoll.md` (Mitschrift, kein Transkript)
+Stand: 11.12.2026, ergänzt am 15.12.2026 um das Änderungsticket „Einstieg für Pflegedienstleitungen" (Abschnitt 8) · Quelle: `protokoll.md` (Mitschrift, kein Transkript) und Änderungsticket
 
 **Kennzeichnung:** Jede Aussage ist einer von drei Kategorien zugeordnet.
 - **[Belegt]** steht so im Protokoll.
@@ -50,7 +50,7 @@ Stand: 11.12.2026 · Quelle: `protokoll.md` (Mitschrift, kein Transkript)
 |---|---|
 | V1 | Die B2B-Unterseite nennt die Zielgruppen Firmen, Kliniken und Kommunen ausdrücklich. |
 | V2 | Von der Startseite aus ist die B2B-Unterseite erreichbar. |
-| V3 | Die Seite bietet eine einfache Kontaktmöglichkeit für B2B-Anfragen. Das setzt voraus, dass die Seite Anfragen aufnehmen soll (offen, siehe Abschnitt 6). |
+| V3 | Die Seite bietet eine einfache Kontaktmöglichkeit für B2B-Anfragen. Das setzt voraus, dass die Seite Anfragen aufnehmen soll (offen, siehe Abschnitt 6). *Seit 15.12.2026: Anfragen sind laut Änderungsticket gewünscht, siehe A7 in Abschnitt 8.* |
 
 ## 5. Nicht-Ziele
 
@@ -65,7 +65,7 @@ Im Protokoll steht kein ausdrückliches Nicht-Ziel. Folgende Punkte sind daher V
 
 - Welche bestehenden Funktionen müssen erhalten bleiben?
 - Was gehört verbindlich zur ersten Ausbaustufe?
-- Soll die Seite informieren, Anfragen aufnehmen oder auch Bestellungen ermöglichen?
+- Soll die Seite informieren, Anfragen aufnehmen oder auch Bestellungen ermöglichen? *Teilweise beantwortet am 15.12.2026: Anfragen ja (A7). Bestellungen bleiben offen (N3 gilt weiter).*
 - Welche Systemanbindungen sind tatsächlich erforderlich?
 - Welche Inhalte stellt Radwerk bereit?
 - Wer pflegt die Seite später?
@@ -91,3 +91,49 @@ Diese Kriterien leiten sich unmittelbar aus belegten Anforderungen ab.
 
 ### Abnahme
 **Offen:** Konkrete Abnahmekriterien sind nicht vereinbart. Das Protokoll hält nur fest: „Wenn ihr Vater sagt, es ist fertig." Das ist kein prüfbares Kriterium. Vorschlag: K1 bis K7 gemeinsam mit Merle und ihrem Vater als Abnahmeliste abstimmen.
+
+## 8. Änderung vom 15.12.2026: Einstieg für Pflegedienstleitungen
+
+Quelle: Änderungsticket (Merles Änderungswunsch), Branch `pflege-einstieg`. Dieser Abschnitt stammt nicht aus dem Gesprächsprotokoll vom 11.12.2026. Die Abschnitte 1 bis 7 bleiben unverändert, soweit nicht ausdrücklich ergänzt.
+
+**Anlass (belegt laut Ticket):** Pflegedienstleitungen des Klinikums Lindenhain finden die relevanten Dienstrad-Informationen nicht.
+
+**Zielgruppe (belegt laut Ticket, ergänzt Abschnitt 2):** Pflegedienstleitungen und Personalverantwortliche bei Arbeitgebern.
+
+### Belegt (laut Änderungsticket)
+| Nr. | Anforderung |
+|---|---|
+| A5 | Der bestehende Firmenbereich ist ein klarer Einstieg „Dienstrad für Unternehmen". Er ist über die Hauptnavigation („Für Unternehmen") und über einen Einstieg auf der Startseite mit höchstens einem Klick erreichbar. |
+| A6 | Angebot und Ablauf werden in verständlicher Alltagssprache erklärt, auf Basis belegter Projektinhalte. Der Text ist als Entwurf zur Freigabe durch die Geschäftsführung gekennzeichnet. *Seit der Überarbeitung vom 15.12.2026 steht diese Kennzeichnung nicht mehr auf der Seite, sondern hier, siehe A9.* Es werden keine Preise und keine Leistungszusagen erfunden. |
+| A7 | Ein deutlich sichtbarer Button „Angebot anfragen" führt zu einem Anfragebereich mit den Feldern Firma, Ansprechperson, E-Mail, Telefonnummer (freiwillig), ungefähre Beschäftigtenzahl und Nachricht. |
+| A8 | Fehlen Versanddienst oder Zielpostfach, wird die Oberfläche trotzdem umgesetzt und der Versand als noch einzurichten gekennzeichnet. Eine Erfolgsbestätigung erscheint ausschließlich nach tatsächlichem Versand. |
+| A9 | Auf der Seite stehen möglichst wenige Hinweise. Interne Klärungspunkte und Freigabehinweise stehen in `PRD.md` und `tech-spec.md`, nicht im sichtbaren Text. Im Formular bleibt ein einziger Hinweis, dass in dieser Kursvorschau noch keine Anfragen versendet werden. *(Anweisung vom 15.12.2026, ergänzt A6 und A8.)* |
+
+### Vorschläge (nicht beschlossen)
+| Nr. | Vorschlag |
+|---|---|
+| V4 | Pflichtfelder sind Firma, Ansprechperson und E-Mail. Beschäftigtenzahl und Nachricht sind freiwillig. Das Ticket nennt nur die Telefonnummer ausdrücklich als freiwillig. |
+| V5 | Das Formular wird nur mit JavaScript angezeigt, damit ohne JavaScript keine Eingaben ungewollt in der Adresszeile landen. |
+| V6 | Eingaben werden im Browser geprüft (leere Pflichtfelder, E-Mail-Format, Telefon und Beschäftigtenzahl, falls ausgefüllt). Fehler stehen am Feld und in einer Übersicht. |
+| V7 | Der Ablauf beginnt mit dem Schritt „Sie fragen ein Angebot an". Das beschreibt nur das Formular, nicht die Bearbeitung durch Radwerk. |
+
+**Herkunft der Inhalte:** Die Texte zu Leasingmodellen (Gehaltsumwandlung, Gehaltsextra), Ablauf, Wartung, Referenzen und Ansprechpartner stammen aus der vorhandenen Seite. Sie sind im Protokoll nicht belegt und gelten ebenfalls als Entwurf zur Freigabe.
+
+### Offen
+- Welcher Versanddienst wird genutzt, und welches Postfach empfängt die Anfragen?
+- Wer bearbeitet Anfragen, und in welcher Frist? Die Seite macht dazu keine Zusage.
+- Datenschutz: Datenschutzerklärung, Hinweistext am Formular, Speicherdauer und Auftragsverarbeitung beim Versanddienst sind vor dem Echtbetrieb zu klären. Eine Einwilligungsformulierung wurde nicht erfunden.
+- Spam-Schutz für das Formular.
+- Wer gibt den Entwurfstext frei, und wann?
+- Inhalte, die vorher als „Offen" auf der Seite standen und jetzt hier geführt werden: Preise und Konditionen, Leasingpartner und genauer Ablauf, einzelne Wartungsleistungen, Kontaktdaten und Datenschutzhinweis am Formular. Die Seite nennt dazu nichts, was nicht belegt ist.
+- Bestätigung der Pflichtfelder (V4). Soll die Beschäftigtenzahl frei eingegeben oder in Größenklassen gewählt werden?
+- Erledigt am 15.12.2026: `design.md` Abschnitt 5 nennt den Navigationspunkt jetzt „Für Unternehmen" (vorher „Dienstrad").
+- Ausgangswert und Zielzahl für Anfragen (K8) bleiben offen.
+
+### Akzeptanzkriterien
+- **K9 (A5):** Von der Startseite führt ein Klick auf „Dienstrad entdecken" zum Dienstrad-Bereich. Die Hauptnavigation enthält „Für Unternehmen" und springt dorthin.
+- **K10 (A6, A9):** Der Bereich enthält keine sichtbaren Hinweise „Offen", „Entwurf" oder „Platzhalter". Er nennt keine Preise, Leistungszusagen oder Kontaktdaten, die nicht belegt sind. Die Freigabe durch die Geschäftsführung ist in diesem PRD als offen geführt.
+- **K11 (A7):** Der Button „Angebot anfragen" ist im Bereich sichtbar und führt zum Anfragebereich. Das Formular enthält die sechs Felder, die Telefonnummer ist als freiwillig gekennzeichnet.
+- **K12 (V4, V6):** Bei leeren Pflichtfeldern oder ungültigen Angaben erscheinen Fehlermeldungen am Feld und in einer Übersicht. Der Fokus springt in das erste fehlerhafte Feld.
+- **K13 (A8, A9):** Im Formular steht genau ein Hinweis: „In dieser Vorschau werden noch keine Anfragen versendet." Ein gültiges Absenden meldet „Nicht gesendet" und niemals Erfolg. Eine Erfolgsmeldung erscheint nur, wenn ein eingerichteter Versanddienst den Versand bestätigt hat.
+- **K14 (Bedienung):** Bei 375 px Breite läuft nichts seitlich über. Navigation und Formular sind per Tastatur bedienbar.
